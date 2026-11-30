@@ -195,7 +195,7 @@ class PrinterQueuBuilderGUI:
 		#self.tfolder_stock_widget.grid(row=1, column=1, padx=1, pady=1)
 	   
 		# White Filter
-		white_options = tk.LabelFrame(self.lower_options_frame, text= "White filter")
+		white_options = tk.LabelFrame(self.lower_options_frame, text= "White layer")
 		white_options.grid(row=1, column=2, padx=1, pady=1, rowspan = 4, sticky=tk.E)
 		self.white_filter = tk.IntVar(white_options, value=-1)
 		tk.Radiobutton(white_options, text="NA", variable=self.white_filter, value=-1).grid(row=1, column=0, sticky=tk.W)
@@ -203,7 +203,7 @@ class PrinterQueuBuilderGUI:
 		tk.Radiobutton(white_options, text="No", variable=self.white_filter, value=0).grid(row=3, column=0, sticky=tk.W)
 		
 		#Frost filter
-		frost_options = tk.LabelFrame(self.lower_options_frame, text= "Frost filter")
+		frost_options = tk.LabelFrame(self.lower_options_frame, text= "Frost layer")
 		frost_options.grid(row=1, column=3, padx=1, pady=1, rowspan = 4, sticky=tk.E)
 		self.frost_filter = tk.IntVar(frost_options, value=-1)
 		tk.Radiobutton(frost_options, text="NA", variable=self.frost_filter, value=-1).grid(row=1, column=0, sticky=tk.W)
@@ -211,7 +211,7 @@ class PrinterQueuBuilderGUI:
 		tk.Radiobutton(frost_options, text="No", variable=self.frost_filter, value=0).grid(row=3, column=0, sticky=tk.W)
 		
 		# CMYK filter
-		cmyk_options = tk.LabelFrame(self.lower_options_frame, text= "CMYK filter")
+		cmyk_options = tk.LabelFrame(self.lower_options_frame, text= "CMYK layer")
 		cmyk_options.grid(row=1, column=4, padx=1, pady=1, rowspan = 4, sticky=tk.E)
 		self.cmyk_filter = tk.IntVar(cmyk_options, value=-1)
 		tk.Radiobutton(cmyk_options, text="NA", variable=self.cmyk_filter, value=-1).grid(row=1, column=0, sticky=tk.W)
@@ -219,7 +219,7 @@ class PrinterQueuBuilderGUI:
 		tk.Radiobutton(cmyk_options, text="No", variable=self.cmyk_filter, value=0).grid(row=3, column=0, sticky=tk.W)
 		
 		# gloss filter
-		gloss_options = tk.LabelFrame(self.lower_options_frame, text= "Gloss filter")
+		gloss_options = tk.LabelFrame(self.lower_options_frame, text= "Gloss layer")
 		gloss_options.grid(row=1, column=5, padx=1, pady=1, rowspan = 4, sticky=tk.E)
 		self.gloss_filter = tk.IntVar(cmyk_options, value=-1)
 		tk.Radiobutton(gloss_options, text="NA", variable=self.gloss_filter, value=-1).grid(row=1, column=0, sticky=tk.W)
