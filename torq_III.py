@@ -160,12 +160,12 @@ class PrinterQueuBuilderGUI:
 		# Miscellanous options
 		misc_options_frame = tk.LabelFrame(self.upper_options_frame, text= "Misc")
 		misc_options_frame.grid(row=1, column=5, padx=1, pady=1, rowspan = 4, sticky=tk.E)
-		self.delete_blacklist_variable = tk.BooleanVar(value = False)
+		self.delete_blacklist_variable = tk.BooleanVar(value = True)
 		delete_blacklist_q = tk.Checkbutton(misc_options_frame, variable = self.delete_blacklist_variable, text="Delete blacklisted codes")
 		delete_blacklist_q.grid(row=0, column=0, padx=1, pady=1,sticky=tk.W)
 		ignore_nofiles_q = tk.Checkbutton(misc_options_frame, text="placeholder")
 		ignore_nofiles_q.grid(row=1, column=0, padx=1, pady=1,sticky=tk.W)
-		self.normalize_quantities_variable = tk.BooleanVar()
+		self.normalize_quantities_variable = tk.BooleanVar(value = True)
 		normalize_quantities_widget = tk.Checkbutton(misc_options_frame, variable = self.normalize_quantities_variable, text="Normalize quantities")
 		normalize_quantities_widget.grid(row=2, column=0, padx=1, pady=1,sticky=tk.W)
 		
