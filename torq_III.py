@@ -54,6 +54,7 @@ class PrinterQueuBuilderGUI:
 			"03 months":"sales_03months",
 			"06 months":"sales_06months",
 			"01 years":"sales_12months",
+			"02 years":"sales_24months",
 			"18 months":"sales_18months"
 			}
 		self.total_needed = {
@@ -72,6 +73,7 @@ class PrinterQueuBuilderGUI:
 			"Quantity":"quantity",
 			"Sales":"sales",
 			"Projection":"projection",
+			"Proj. 6 Years":"projection_06years",
 			"Tdrive Stock":"stock_folder",
 			"Backend Stock":"stock_backend",
 			"CMYK":"cmyk",
@@ -312,6 +314,8 @@ class PrinterQueuBuilderGUI:
 						normalized_q = int(self.backend_data[reference]["normalized_quantity"])
 					except:
 						normalized_q = 0
+
+					# Loop for using CSV data to fill the projections for each timeframe (based on weighted sales); Also add up "total needed"
 					for timeframe in self.total_needed:
 						try:   
 							weighted_sales = int(self.backend_data[reference][self.weighted_sales_keywords.get(timeframe)])
@@ -497,7 +501,9 @@ class PrinterQueuBuilderGUI:
 			quantity = data_row.get(self.table_columns["Quantity"])
 			sales = data_row.get(self.sale_keywords.get(self.sales_selection_widget.get()))
 			projection = data_row.get(self.projection_keywords.get(self.sales_selection_widget.get()))
+			projection6y = data_row.get("projection_06years")
 			priority = data_row.get("priority")
+
 			
 			if code.lower() in self.blacklist:
 				mytag = "blacklisted"
@@ -520,7 +526,7 @@ class PrinterQueuBuilderGUI:
 				else:
 					mytag = "normal_odd"
 			
-			values_tuples = tuple(( "" if y is None else y) for y in  [code,name,priority,quantity,sales, projection, tdrive_stock,backend_stock,cmyk,white,frost,gloss])
+			values_tuples = tuple(( "" if y is None else y) for y in  [code,name,priority,quantity,sales, projection,projection6y, tdrive_stock,backend_stock,cmyk,white,frost,gloss])
 			self.search_result_widget.insert("", "end", values=values_tuples, tags=mytag)
 			
 			counter +=1
